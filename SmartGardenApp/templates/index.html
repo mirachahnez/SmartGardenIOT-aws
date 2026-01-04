@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Garden AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { border-radius: 15px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); }
+        .display-value { font-size: 4rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="fr" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Garden AI 🧠</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        /* --- THEME MODERNE & COULEURS VIVANTES --- */
+        :root {
+            --bg-dark: #0f172a; /* Fond très sombre bleuté */
+            --card-bg: rgba(30, 41, 59, 0.7); /* Effet verre */
+            --neon-green: #22c55e;
+            --neon-red: #ef4444;
+            --neon-blue: #3b82f6;
+            --neon-orange: #f97316;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            background-image: radial-gradient(circle at top right, rgba(34, 197, 94, 0.1), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.1), transparent 40%);
+            min-height: 100vh;
+        }
+
+        /* Effet Glassmorphism sur les cartes */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px 0 rgba(34, 197, 94, 0.2);
+        }
+
+        /* Couleurs Néon pour les statuts */
+        .neon-green { color: var(--neon-green); text-shadow: 0 0 10px rgba(34, 197, 94, 0.5); }
+        .neon-red { color: var(--neon-red); text-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+        .neon-blue { color: var(--neon-blue); text-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+        .neon-orange { color: var(--neon-orange); text-shadow: 0 0 10px rgba(249, 115, 22, 0.5); }
+
+        .display-value {
+            font-size: 4.5rem;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(255,255,255,0.05);
+            display: inline-block;
+        }
+
+        /* Bouton moderne */
+        .btn-glow {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 40px rgba(34, 197, 94, 0.7);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="text-center mb-5 animate__animated animate__fadeInDown">
+        <h1 class="fw-bold display-4">🧠 Smart Garden <span class="neon-green">AI Monitor</span></h1>
+        <p class="lead text-muted">Surveillance intelligente et temps réel par AWS & Machine Learning</p>
+    </div>
+
+    {% if ml %}
+    <div class="row g-4 mb-5 animate__animated animate__fadeInUp animate__delay-1s">
+        
+        <div class="col-md-6">
+            <div class="glass-card p-4 text-center h-100">
+                <h3 class="mb-4">🍅 Zone 1</h3>
+                <div class="display-value {{ ml.z1.color_class }}">
+                    {{ ml.z1.valeur }}<span: style="font-size:2rem">%</span>
+                </div>
+                <div class="status-badge {{ ml.z1.color_class }} mt-3 mb-3">
+                    {{ ml.z1.emoji }} {{ ml.z1.msg }}
+                </div>
+                <div class="text-muted small">
+                    Intelligence Artificielle : Pente {{ ml.z1.pente }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="glass-card p-4 text-center h-100">
+                <h3 class="mb-4">🌸 Zone 2</h3>
+                <div class="display-value {{ ml.z2.color_class }}">
+                    {{ ml.z2.valeur }}<span style="font-size:2rem">%</span>
+                </div>
+                <div class="status-badge {{ ml.z2.color_class }} mt-3 mb-3">
+                    {{ ml.z2.emoji }} {{ ml.z2.msg }}
+                </div>
+                <div class="text-muted small">
+                    Intelligence Artificielle : Pente {{ ml.z2.pente }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5 animate__animated animate__fadeInUp animate__delay-2s">
+        <div class="col-12">
+            <div class="glass-card p-4">
+                <h4 class="mb-4">📈 Analyse Temporelle (20 dernières mesures)</h4>
+                <div style="height: 400px;">
+                    <canvas id="moistureChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row animate__animated animate__fadeInUp animate__delay-3s">
+        <div class="col-12">
+            <div class="glass-card p-4">
+                <h4 class="mb-3">📋 Historique Détaillé</h4>
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover table-borderless align-middle">
+                        <thead class="table-light text-dark" style="border-radius: 10px;">
+                            <tr>
+                                <th>Heure</th>
+                                <th>Zone 1</th>
+                                <th>Zone 2</th>
+                                <th>Status Auto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in data[:10] %} <tr>
+                                <td>{{ row.date }}</td>
+                                <td class="fw-bold">{{ row.z1 }}%</td>
+                                <td class="fw-bold">{{ row.z2 }}%</td>
+                                <td>
+                                    {% if row.z1 < 30 or row.z2 < 30 %}
+                                        <span class="badge bg-danger">Sec</span>
+                                    {% else %}
+                                        <span class="badge bg-success">OK</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="d-flex justify-content-center align-items-center" style="height: 60vh;">
+        <div class="text-center animate__animated animate__pulse animate__infinite">
+            <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status"></div>
+            <h2 class="mt-4">Connexion au Jardin...</h2>
+            <p class="text-muted">En attente des données de l'ESP32 via AWS IoT</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-5 mb-5 animate__animated animate__fadeInUp animate__delay-4s">
+        <a href="/" class="btn btn-glow btn-lg">
+            🔄 Actualiser l'Intelligence
+        </a>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if chart %}
+<script>
+    // Configuration du Graphique Moderne
+    const ctx = document.getElementById('moistureChart').getContext('2d');
+    
+    // Création de dégradés pour les courbes (Look moderne)
+    let gradientZ1 = ctx.createLinearGradient(0, 0, 0, 400);
+    gradientZ1.addColorStop(0, 'rgba(34, 197, 94, 0.5)');   // Vert néon transparent
+    gradientZ1.addColorStop(1, 'rgba(34, 197, 94, 0.0)');
+
+    let gradientZ2 = ctx.createLinearGradient(0, 0, 0, 400);
+    gradientZ2.addColorStop(0, 'rgba(59, 130, 246, 0.5)');   // Bleu néon transparent
+    gradientZ2.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
+
+    const myChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            // On récupère les données envoyées par Python (Jinja2 tojson)
+            labels: {{ chart.labels | tojson }},
+            datasets: [{
+                label: 'Zone 1 (Tomates)',
+                data: {{ chart.z1 | tojson }},
+                borderColor: '#22c55e', // Vert Néon
+                backgroundColor: gradientZ1,
+                borderWidth: 3,
+                pointBackgroundColor: '#22c55e',
+                pointBorderColor: '#ffffff',
+                pointHoverRadius: 8,
+                fill: true,
+                tension: 0.4 // Courbe lissée
+            },
+            {
+                label: 'Zone 2 (Fleurs)',
+                data: {{ chart.z2 | tojson }},
+                borderColor: '#3b82f6', // Bleu Néon
+                backgroundColor: gradientZ2,
+                borderWidth: 3,
+                pointBackgroundColor: '#3b82f6',
+                pointBorderColor: '#ffffff',
+                pointHoverRadius: 8,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                duration: 2000, // Animation fluide au chargement
+                easing: 'easeOutQuart'
+            },
+            plugins: {
+                legend: {
+                    labels: { color: '#e2e8f0', font: { size: 14 } }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }, // Grille subtile
+                    ticks: { color: '#94a3b8', callback: function(value) { return value + '%'; } }
+                },
+                x: {
+                    grid: { display: false }, // Pas de grille verticale pour un look épuré
+                    ticks: { color: '#94a3b8' }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+</body>
+</html>
